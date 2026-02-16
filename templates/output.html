@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prediction Result</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .result-container {
+            max-width: 600px;
+            background: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            text-align: center;
+        }
+        
+        .result-icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .result-title {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+        
+        .result-title.good {
+            color: #4caf50;
+        }
+        
+        .result-title.bad {
+            color: #f44336;
+        }
+        
+        .result-title.error {
+            color: #ff9800;
+        }
+        
+        .input-summary {
+            background: #f5f5f5;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 2rem 0;
+            text-align: left;
+        }
+        
+        .input-summary h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+        }
+        
+        .input-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .input-row:last-child {
+            border-bottom: none;
+        }
+        
+        .input-label {
+            font-weight: 500;
+            color: #666;
+        }
+        
+        .input-value {
+            color: #333;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin-top: 2rem;
+        }
+        
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+<body>
+    <div class="result-container">
+        {% if result_class == 'good' %}
+            <div class="result-icon">✅</div>
+            <h1 class="result-title good">{{ result }}</h1>
+            <p>The apple is predicted to have good quality based on its characteristics.</p>
+        {% elif result_class == 'bad' %}
+            <div class="result-icon">❌</div>
+            <h1 class="result-title bad">{{ result }}</h1>
+            <p>The apple is predicted to have poor quality based on its characteristics.</p>
+        {% else %}
+            <div class="result-icon">⚠️</div>
+            <h1 class="result-title error">{{ result }}</h1>
+        {% endif %}
+        
+        {% if size %}
+        <div class="input-summary">
+            <h3>Input Characteristics</h3>
+            <div class="input-row">
+                <span class="input-label">Size:</span>
+                <span class="input-value">{{ size }} cm</span>
+            </div>
+            <div class="input-row">
+                <span class="input-label">Weight:</span>
+                <span class="input-value">{{ weight }} grams</span>
+            </div>
+            <div class="input-row">
+                <span class="input-label">Sweetness:</span>
+                <span class="input-value">{{ sweetness }}/10</span>
+            </div>
+            <div class="input-row">
+                <span class="input-label">Crunchiness:</span>
+                <span class="input-value">{{ crunchiness }}/10</span>
+            </div>
+            <div class="input-row">
+                <span class="input-label">Juiciness:</span>
+                <span class="input-value">{{ juiciness }}/10</span>
+            </div>
+            <div class="input-row">
+                <span class="input-label">Ripeness:</span>
+                <span class="input-value">{{ ripeness }}/10</span>
+            </div>
+            <div class="input-row">
+                <span class="input-label">Acidity:</span>
+                <span class="input-value">{{ acidity }} pH</span>
+            </div>
+        </div>
+        {% endif %}
+        
+        <div class="action-buttons">
+            <a href="/predict_page" class="btn btn-primary">Try Another</a>
+            <a href="/" class="btn btn-secondary">Back to Home</a>
+        </div>
+    </div>
+</body>
+</html>
